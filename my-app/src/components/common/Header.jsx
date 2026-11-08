@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import styles from './Header.module.css';
 
 const LogoIcon = () => (
@@ -23,7 +24,9 @@ const LogoIcon = () => (
     </svg>
 );
 
-export const Header = ({ onNavigate }) => {
+export const Header = () => {
+    const navigate = useNavigate();
+
     return (
         <header className={styles.header}>
             <div className={styles.logo}>
@@ -31,20 +34,23 @@ export const Header = ({ onNavigate }) => {
                 <span className={styles.logoText}>Florasye</span>
             </div>
             <nav className={styles.nav}>
-                <button onClick={() => onNavigate && onNavigate('home')}>
+                <Link to="/home" className={styles.navButton}>
                     Головна
-                </button>
-                <button onClick={() => onNavigate && onNavigate('warehouse')}>
+                </Link>
+                <Link to="/warehouse" className={styles.navButton}>
                     Склад & Фінанси
-                </button>
-                <button onClick={() => onNavigate && onNavigate('logistics')}>
+                </Link>
+                <Link to="/logistics" className={styles.navButton}>
                     Логістика
-                </button>
-                <button className={styles.signInBtn} onClick={() => onNavigate && onNavigate('login')}>
-                    Sign in
+                </Link>
+                <button
+                    className={`${styles.navButton} ${styles.signInBtn}`}
+                    onClick={() => navigate('/login')}
+                >Sign in
                 </button>
             </nav>
         </header>
     );
 };
+
 export default Header;
