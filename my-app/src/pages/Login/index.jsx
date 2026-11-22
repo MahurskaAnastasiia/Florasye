@@ -1,25 +1,31 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../../components/common/Header';
 import styles from './Login.module.css';
+import { useLogin } from '../../hooks/useLogin.js';
 
 export const LoginPage = ({ onNavigate }) => {
+    const navigate = useNavigate();
     const [formData, setFormData] = useState({
         email: '',
         password: '',
     });
 
+    const { login, loading, error } = useLogin();
+
     const handleChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        if (onNavigate) {
-            onNavigate('home');
+        const success = await login(formData.email, formData.password);
+
+        if (success) {
+            navigate('/warehouse');
         }
     };
-
     return (
         <div className={styles.page}>
             <Header onNavigate={onNavigate} />
@@ -30,6 +36,11 @@ export const LoginPage = ({ onNavigate }) => {
                     <p className={styles.subtitle}>
                         Увійдіть у систему FLORASYE
                     </p>
+                    {error && (
+                        <div style={{ color: '#BE123C', marginBottom: '12px', fontSize: '14px', textAlign: 'center' }}>
+                            {error}
+                        </div>
+                    )}
 
                     <form onSubmit={handleSubmit} className={styles.form}>
                         <div className={styles.inputGroup}>
@@ -58,8 +69,12 @@ export const LoginPage = ({ onNavigate }) => {
                             />
                         </div>
 
-                        <button type="submit" className={styles.submitBtn}>
-                            Увійти
+                        <button
+                            type="submit"
+                            className={styles.submitBtn}
+                            disabled={loading}
+                        >
+                            {loading ? 'Завантаження...' : 'Увійти'}
                         </button>
                     </form>
                 </div>
@@ -67,4 +82,5 @@ export const LoginPage = ({ onNavigate }) => {
         </div>
     );
 };
+
 export default LoginPage;

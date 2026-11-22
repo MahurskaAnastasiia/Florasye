@@ -1,7 +1,7 @@
 import React from 'react';
 import Header from '../../components/common/Header';
 import styles from './Warehouse.module.css';
-
+import { useFetch } from '../../hooks/useFetch';
 const DefectIcon = () => (
     <svg width="32" height="24" viewBox="0 0 39 29" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M32.0983 27.0567C32.0983 8.55673 19.5983 -3.77661 10.8483 4.24006" stroke="#4D7C0F" strokeWidth="3.5" strokeLinecap="round"/>
@@ -37,6 +37,12 @@ const FlowerIcon = () => (
 );
 
 export const WarehousePage = ({ onNavigate }) => {
+    const { data: flowers, loading, error, postData } = useFetch('/mockData.json');
+    if (loading) return <div>Завантаження товарів зі складу...</div>;
+    if (error) return <div>Помилка завантаження: {error}</div>;
+
+    const totalValue = flowers ? flowers.reduce((acc, item) => acc + (item.count * item.sellPrice), 0) : 0;
+    const criticalItems = flowers ? flowers.filter(item => item.expiryDays <= 2) : [];
     return (
         <div className={styles.page}>
             <Header onNavigate={onNavigate} />
