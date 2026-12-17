@@ -16,7 +16,7 @@ export default defineConfig({
     },
 
     e2e: {
-        baseUrl: "http://localhost:5173",
+        baseUrl: "http://localhost:5177",
         setupNodeEvents(on, config) {
             // implement node event listeners here
         },
